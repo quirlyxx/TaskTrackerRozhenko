@@ -1,0 +1,58 @@
+@host = http://localhost:5080
+
+### Список проєктів
+GET {{host}}/api/projects
+
+### Створити проєкт
+POST {{host}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "Internal Tools",
+  "code": "TOOLS"
+}
+
+### Усі завдання
+GET {{host}}/api/tasks
+
+### Завдання зі статусом InProgress
+GET {{host}}/api/tasks?status=InProgress
+
+### Деталі завдання (підставити реальний id зі списку вище)
+GET {{host}}/api/tasks/00000000-0000-0000-0000-000000000000
+
+### Створити завдання (projectId підставити з GET /api/projects)
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Написати юніт-тести для UnitOfWork",
+  "description": "Покрити тестами SaveChangesAsync та AssignUserToTaskAsync",
+  "projectId": "00000000-0000-0000-0000-000000000000"
+}
+
+### Оновити статус завдання
+PUT {{host}}/api/tasks/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+### Видалити завдання
+DELETE {{host}}/api/tasks/00000000-0000-0000-0000-000000000000
+
+### Створити користувача
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "userName": "ivan.petrov",
+  "email": "ivan.petrov@example.com"
+}
+
+### Список користувачів
+GET {{host}}/api/users
+
+### Призначити виконавця на завдання
+POST {{host}}/api/tasks/00000000-0000-0000-0000-000000000000/assign/00000000-0000-0000-0000-000000000000
